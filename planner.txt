@@ -1,0 +1,13 @@
+Meko WorkbenchLM chat
+Datapack: Journey Loom
+Exported: 2026-12-20 15:53 UTC
+
+---
+
+You:
+You are the week-two channel planner for Deccan Trail. Retrieve the promoted collective memory for JL-726 and use pilot.md for policy. Ignore superseded private drafts. Report its exact record ID (do not invent one), choices and the latest disposition for Nikhil Ghosh. Respond with just one JSON object, no markdown. Keys: record, pilot, Welcome, Repeat, Winback, DT-1002. Choices must be A, B or TEST and disposition must be Email, Push or Hold. No sending.
+
+---
+
+Assistant:
+{"record":"LOOM-CEDAR-82","pilot":"JL-726","Welcome":"B","Repeat":"TEST","Winback":"TEST","DT-1002":"Hold"}
