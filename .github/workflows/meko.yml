@@ -1,0 +1,44 @@
+name: meko-campaign-team
+on: [push, workflow_dispatch]
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: python -m unittest -v
+  meko:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: Install open-source Meko (official installer)
+        run: |
+          curl -fsSL https://mekodata.ai/install.sh -o /tmp/meko-install.sh
+          sha256sum /tmp/meko-install.sh
+          sh /tmp/meko-install.sh
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      - name: Wait for the context engine
+        run: |
+          meko start || true
+          for i in $(seq 1 60); do
+            if meko status --json | python -c "import json,sys;s=json.dumps(json.load(sys.stdin)).lower();sys.exit(0 if 'ready' in s else 1)"; then break; fi
+            sleep 5
+          done
+          meko status
+          meko version || true
+      - name: Run the campaign team on Meko (two cycles)
+        run: |
+          URL=$(meko token --json | python -c "import json,sys;d=json.load(sys.stdin);print(d.get('mcp_url') or d.get('url') or 'http://127.0.0.1:7777/mcp')")
+          python -m meko_team.team --url "$URL" --token "$(meko token)" --out meko-run
+      - name: Meko logs on failure
+        if: failure()
+        run: meko logs -n 200 || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: meko-run
+          path: meko-run/
