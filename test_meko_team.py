@@ -36,6 +36,8 @@ class FakeMeko(Meko):
         if tool == 'conversation_add_message':
             self.conv[a['conversation_id']][2].append(a)
             return {'status': 'accepted', 'message_id': uuid.uuid4().hex}
+        if tool == 'conversation_get':
+            return {'messages': self.conv[a['conversation_id']][2]}
         if tool == 'memory_add':
             i = str(uuid.uuid4())
             self.mem.append(dict(id=i, dp=dp, memory=a['text'], promoted=False))
@@ -72,6 +74,7 @@ class TeamTests(unittest.TestCase):
     def test_two_cycles(self):
         fake = FakeMeko()
         team.Meko = lambda url, token: fake
+        team.TURNS.clear()
         with tempfile.TemporaryDirectory() as d:
             r = team.run('fake', 'fake', Path(d))
         c1, c2 = r['cycles']['1'], r['cycles']['2']
@@ -79,6 +82,8 @@ class TeamTests(unittest.TestCase):
         self.assertEqual(c2['dt1002'], 'Consent hold')
         self.assertEqual(c2['channels'], {'Email': 311, 'Push': 21, 'Held': 28})
         self.assertEqual(c2['messages_changed_vs_no_memory'], 55)
+        self.assertGreaterEqual(len(r['traces']), 9)
+        self.assertTrue(all(t['reasoning'] and t['plan'] for t in r['traces']))
         self.assertEqual(len(c1['promoted']['inserted_ids']), 1)
         self.assertIn('copy_agent is not connected', r['governance_refusal'])
         self.assertEqual(r['access']['copy_agent'], ['brand', 'learnings'])

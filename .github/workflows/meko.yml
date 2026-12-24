@@ -34,6 +34,8 @@ jobs:
         run: |
           URL=$(meko token --json | python -c "import json,sys;d=json.load(sys.stdin);print(d.get('mcp_url') or d.get('url') or 'http://127.0.0.1:7777/mcp')")
           python -m meko_team.team --url "$URL" --token "$(meko token)" --out meko-run
+      - name: Print the receipt
+        run: cat meko-run/receipt.json
       - name: Meko logs on failure
         if: failure()
         run: meko logs -n 200 || true

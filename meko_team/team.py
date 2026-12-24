@@ -70,11 +70,15 @@ def upload(agent, dp, path, conv):
     return res
 
 
+TURNS = []
+
+
 class Turn:
     """One agent turn stored as a Meko conversation message: the decision trace."""
 
     def __init__(self, agent, dp, title):
-        self.agent, self.dp = agent, dp
+        self.agent, self.dp, self.title = agent, dp, title
+        TURNS.append(self)
         conv = agent('conversation_create', dp, session_id=f'{RUN}-{agent.agent_id}-{title}', title=title,
                      metadata=json.dumps({'pilot': PILOT, 'run': RUN}))
         self.id = conv['id']
@@ -283,6 +287,14 @@ def run(url, token, out_dir):
     c2['artifact'] = {k: art2.get(k) for k in ('filename', 'content_hash', 'size_bytes')}
     c2['artifact_sha256'] = hashlib.sha256(plan2.encode()).hexdigest()
 
+    # Read every decision trace back from Meko, so the receipt shows what Meko stored.
+    receipt['traces'] = []
+    for turn in TURNS:
+        conv = turn.agent('conversation_get', turn.dp, conversation_id=turn.id, include_messages=True)
+        for m in conv.get('messages') or []:
+            receipt['traces'].append({'agent': turn.agent.agent_id, 'conversation': turn.title,
+                                      'input': m.get('input'), 'output': (m.get('output') or '')[:400],
+                                      'reasoning': m.get('reasoning'), 'plan': m.get('plan')})
     receipt['datapack_counts'] = {}
     for k in dp:
         d = meko.call('datapack_describe', agent_id='research_agent', datapack_id=dp[k], conversation_id=setup)
