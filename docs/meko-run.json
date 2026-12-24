@@ -1,0 +1,325 @@
+{
+  "run": "20261224-024619",
+  "pilot": "JL-726",
+  "brand": "Deccan Trail Co.",
+  "synthetic": true,
+  "cycles": {
+    "1": {
+      "copy_assets_from_meko": {
+        "Welcome": [
+          "See our walking essentials.",
+          "Start with the three-minute boot fit guide."
+        ],
+        "Repeat": [
+          "Explore the new walking collection.",
+          "Find care tips for your trail shoes."
+        ],
+        "Winback": [
+          "See what’s new on the trail.",
+          "Explore our weekend walking routes."
+        ]
+      },
+      "brand_rules_hits": 1,
+      "segments": {
+        "Frequency hold": 22,
+        "Repeat": 111,
+        "Winback": 111,
+        "Welcome": 111,
+        "Consent hold": 5
+      },
+      "channels": {
+        "Held": 27,
+        "Email": 312,
+        "Push": 21
+      },
+      "decisions": [
+        {
+          "segment": "Welcome",
+          "memory_id": "1cd0ef8c-f243-4f25-bae7-fc4120ef9e63",
+          "text": "LEARNING JL-726 | Welcome | choose B | \"Start with the three-minute boot fit guide.\" | B 15/56 vs A 6/55 clicks, gap +15.31 pp clears the guardrail"
+        },
+        {
+          "segment": "Repeat",
+          "memory_id": "dca207ab-ada0-43d1-8fc2-75b8a6cdb900",
+          "text": "DECISION JL-726 | Repeat | keep testing | B 7/55 vs A 14/56 clicks, gap below the guardrail, no winner"
+        },
+        {
+          "segment": "Winback",
+          "memory_id": "5ad55ce5-a796-476b-81de-8062c8982654",
+          "text": "DECISION JL-726 | Winback | keep testing | B 15/56 vs A 7/55 clicks, gap below the guardrail, no winner"
+        }
+      ],
+      "promoted": {
+        "inserted_ids": [
+          "1cd0ef8c-f243-4f25-bae7-fc4120ef9e63"
+        ],
+        "updated_ids": [],
+        "not_found_ids": []
+      },
+      "artifact": {
+        "filename": "JL-726-week1-plan.csv",
+        "content_hash": "c1cc4fa9634a485f6e193eb5209992a98e3117089996237ef536bb426d6d00ef",
+        "size_bytes": 37294
+      }
+    },
+    "2": {
+      "recalled": {
+        "Welcome": "B",
+        "Repeat": "TEST",
+        "Winback": "TEST"
+      },
+      "retrieval": {
+        "shared_learning_hits": 1,
+        "private_memory_hits_ignored": 2,
+        "token_savings": {
+          "total_tokens": 1000,
+          "knowledge_base": {
+            "tokens_sent": 1000,
+            "tokens_saved": 0
+          },
+          "memory": {
+            "tokens_sent": 400,
+            "tokens_saved": 600
+          },
+          "conversation": {
+            "tokens_sent": 1000,
+            "tokens_saved": 0
+          },
+          "tokens_saved": 0
+        }
+      },
+      "channels": {
+        "Held": 28,
+        "Email": 311,
+        "Push": 21
+      },
+      "dt1002": "Consent hold",
+      "consent_memory_hits": 2,
+      "sample_messages": {
+        "Winback": "Hi Aditi, Explore our weekend walking routes. — Deccan Trail Co.",
+        "Welcome": "Hi Sneha, Start with the three-minute boot fit guide. — Deccan Trail Co.",
+        "Repeat": "Hi Riya, Find care tips for your trail shoes. — Deccan Trail Co."
+      },
+      "messages_changed_vs_no_memory": 55,
+      "artifact": {
+        "filename": "JL-726-week2-plan.csv",
+        "content_hash": "9cc7777c374b096e6a4626a03e7c8e7ff10e3fdf8087fc4cc87763c6b355a7d5",
+        "size_bytes": 43860
+      },
+      "artifact_sha256": "9cc7777c374b096e6a4626a03e7c8e7ff10e3fdf8087fc4cc87763c6b355a7d5"
+    }
+  },
+  "datapacks": {
+    "brand": {
+      "id": "7438e609-450f-4f1c-86da-53fd00844333",
+      "name": "Deccan Trail brand kit 20261224-024619"
+    },
+    "customers": {
+      "id": "53a3323a-2bc9-4f2b-9416-521b05281501",
+      "name": "Deccan Trail customers 20261224-024619"
+    },
+    "learnings": {
+      "id": "beced764-d6af-4e32-8e61-494a93c4a17b",
+      "name": "Deccan Trail campaign learnings 20261224-024619"
+    }
+  },
+  "access": {
+    "research_agent": [
+      "brand",
+      "customers",
+      "learnings"
+    ],
+    "segmentation_agent": [
+      "customers",
+      "learnings"
+    ],
+    "copy_agent": [
+      "brand",
+      "learnings"
+    ],
+    "channel_agent": [
+      "customers"
+    ],
+    "analyst_agent": [
+      "learnings"
+    ],
+    "planner_agent": [
+      "learnings"
+    ]
+  },
+  "governance_refusal": "copy_agent is not connected to datapack 53a3323a-2bc9-4f2b-9416-521b05281501",
+  "traces": [
+    {
+      "agent": "research_agent",
+      "conversation": "cycle-1-research",
+      "input": "Load the brand kit and the week-one customer snapshot.",
+      "output": "Brand kit in the brand datapack; 360 synthetic shoppers in the customer datapack.",
+      "reasoning": "Customer data and brand assets go to separate datapacks so each agent connects only to what it needs.",
+      "plan": [
+        "Upload brand-kit.md to brand\nUpload customers-week1.csv to customers\nWait for indexing"
+      ]
+    },
+    {
+      "agent": "copy_agent",
+      "conversation": "cycle-1-copy",
+      "input": "Draft A/B copy for each journey from the brand kit.",
+      "output": "{\"Welcome\": [\"See our walking essentials.\", \"Start with the three-minute boot fit guide.\"], \"Repeat\": [\"Explore the new walking collection.\", \"Find care tips for your trail shoes.\"], \"Winback\": [\"See what’s new on the trail.\", \"Explore our weekend walking routes.\"]}",
+      "reasoning": "Assets read back from the brand datapack match the approved kit; rules forbid urgency and invented discounts.",
+      "plan": [
+        "Search brand knowledge for the asset table\nCheck every asset against the kit\nStore drafts"
+      ]
+    },
+    {
+      "agent": "segmentation_agent",
+      "conversation": "cycle-1-segmentation",
+      "input": "Segment the week-one snapshot.",
+      "output": "{\"Frequency hold\": 22, \"Repeat\": 111, \"Winback\": 111, \"Welcome\": 111, \"Consent hold\": 5}",
+      "reasoning": "Zero orders = Welcome, last order under 90 days = Repeat, 90 days or more = Winback; identity, data and frequency problems are held.",
+      "plan": [
+        "Read the snapshot\nApply lifecycle rules\nRecord segment sizes"
+      ]
+    },
+    {
+      "agent": "channel_agent",
+      "conversation": "cycle-1-channel",
+      "input": "Pick a channel per shopper.",
+      "output": "{\"Held\": 27, \"Email\": 312, \"Push\": 21}",
+      "reasoning": "Email with consent, else push with consent, else hold.",
+      "plan": [
+        "Check current consent\nApply frequency cap\nRecord channel counts"
+      ]
+    },
+    {
+      "agent": "analyst_agent",
+      "conversation": "cycle-1-analysis",
+      "input": "Decide which journeys have a winner.",
+      "output": "[{\"segment\": \"Welcome\", \"memory_id\": \"1cd0ef8c-f243-4f25-bae7-fc4120ef9e63\", \"text\": \"LEARNING JL-726 | Welcome | choose B | \\\"Start with the three-minute boot fit guide.\\\" | B 15/56 vs A 6/55 clicks, gap +15.31 pp clears the guardrail\"}, {\"segment\": \"Repeat\", \"memory_id\": \"dca207ab-ada0-43d1-8fc2-75b8a6cdb900\", \"text\": \"DECISION JL-726 | Repeat | keep testing | B 7/55 vs A 14/56 clicks, gap below",
+      "reasoning": "Beta(1,1) posterior means; a winner needs at least 30 per arm and a gap above both 5 points and two posterior SDs. Only winners are promoted to shared learnings; the rest stay private and keep testing.",
+      "plan": [
+        "Count clicks per arm\nApply the guardrail\nPromote only evidence-backed winners"
+      ]
+    },
+    {
+      "agent": "research_agent",
+      "conversation": "cycle-2-research",
+      "input": "Load the week-two snapshot.",
+      "output": "customers-week2.csv uploaded; one consent withdrawal recorded.",
+      "reasoning": "Consent is read fresh every cycle; memory never grants consent.",
+      "plan": [
+        "Upload week-two snapshot\nRecord consent change"
+      ]
+    },
+    {
+      "agent": "planner_agent",
+      "conversation": "cycle-2-planning",
+      "input": "Plan week two from the team’s learnings.",
+      "output": "{\"Welcome\": \"B\", \"Repeat\": \"TEST\", \"Winback\": \"TEST\"}",
+      "reasoning": "Only promoted learnings are used. Journeys without a winner keep their 50/50 test.",
+      "plan": [
+        "Search shared learnings\nMap each journey to A, B or TEST\nHand choices to the copy agent"
+      ]
+    },
+    {
+      "agent": "channel_agent",
+      "conversation": "cycle-2-channel",
+      "input": "Confirm channels for week two.",
+      "output": "{\"Held\": 28, \"Email\": 311, \"Push\": 21}",
+      "reasoning": "DT-1002 withdrew consent, so the winning message is still held for him.",
+      "plan": [
+        "Search consent memories\nRe-read the week-two snapshot\nHold anyone without consent"
+      ]
+    },
+    {
+      "agent": "copy_agent",
+      "conversation": "cycle-2-copy",
+      "input": "Write the week-two messages.",
+      "output": "{\"Winback\": \"Hi Aditi, Explore our weekend walking routes. — Deccan Trail Co.\", \"Welcome\": \"Hi Sneha, Start with the three-minute boot fit guide. — Deccan Trail Co.\", \"Repeat\": \"Hi Riya, Find care tips for your trail shoes. — Deccan Trail Co.\"}",
+      "reasoning": "Welcome uses the fit guide that won; Repeat and Winback keep testing both arms.",
+      "plan": [
+        "Apply recalled choices\nPersonalise with first names\nKeep brand rules"
+      ]
+    }
+  ],
+  "datapack_counts": {
+    "brand": {
+      "memory_count": 1,
+      "learnings_count": 1,
+      "collective_memory_count": 0,
+      "knowledge_chunk_count": 4,
+      "conversation_count": 3
+    },
+    "customers": {
+      "memory_count": 3,
+      "learnings_count": 3,
+      "collective_memory_count": 0,
+      "knowledge_chunk_count": 30,
+      "conversation_count": 5
+    },
+    "learnings": {
+      "memory_count": 2,
+      "learnings_count": 2,
+      "collective_memory_count": 1,
+      "knowledge_chunk_count": 1,
+      "conversation_count": 2
+    }
+  },
+  "metrics": {
+    "context_efficiency": {
+      "saved_pct": 0,
+      "tokens_saved": 0,
+      "tokens_sent": 2400
+    },
+    "context_relevance": {
+      "high": 0,
+      "low": 3,
+      "mid": 1,
+      "relevant_pct": 25
+    },
+    "context_size": {
+      "tokens": 1587,
+      "knowledge": {
+        "count": 1,
+        "tokens": 1000
+      },
+      "memories": {
+        "count": 2,
+        "tokens": 400
+      },
+      "conversations": {
+        "count": 2,
+        "tokens": 187
+      }
+    },
+    "datapack_id": "beced764-d6af-4e32-8e61-494a93c4a17b",
+    "datapack_name": "Deccan Trail campaign learnings 20261224-024619",
+    "days": 90,
+    "searches": 1,
+    "used_default": false
+  },
+  "calls": {
+    "conversation_create": 11,
+    "datapack_create": 3,
+    "knowledgebase_upload_file": 3,
+    "knowledgebase_document_status": 6,
+    "conversation_add_message": 9,
+    "knowledgebase_search": 1,
+    "context_search": 2,
+    "memory_add": 7,
+    "memory_promote": 1,
+    "artifact_put": 2,
+    "memory_search": 1,
+    "artifact_get": 1,
+    "conversation_get": 10,
+    "datapack_describe": 3,
+    "datapack_metrics": 1
+  },
+  "agents": [
+    "analyst_agent",
+    "channel_agent",
+    "copy_agent",
+    "planner_agent",
+    "research_agent",
+    "segmentation_agent"
+  ],
+  "failed_calls": []
+}
