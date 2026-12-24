@@ -13,7 +13,7 @@ Open the first shopper and toggle memory. The fit guide replaces a product pitch
 3. With Python 3.12 run `python -m unittest -v`, then `python workbench.py planner.txt && python render.py --live`. Substitute a new one-turn text export to test a different answer. This is an operator-mediated integration using two Workbench role sessions. Python consumes the downloaded result, rejects unknown or duplicate fields, stale references, unsupported winners and consent conflicts. This checks consistency, not cryptographic provenance. No secret is needed to replay. The separate bridge.py experiment is excluded from the release.
 4. Optional browser checks require Playwright and Chromium. Run `python check_ui.py` and `python walkthrough.py` with ffmpeg installed. CHROMIUM may point to a custom binary.
 
-## The campaign team on Meko (two cycles, five agents, three datapacks)
+## The campaign team on Meko (two cycles, six agents, three datapacks)
 
 `meko_team/` runs Journey Loom as a multi-agent campaign team on a real Meko server. CI installs the open-source Meko with its official installer and runs both campaign cycles on every push ([workflow](.github/workflows/meko.yml)). The latest receipt, read back from Meko, is [docs/meko-run.json](docs/meko-run.json) and the decision traces are in [docs/meko-traces.md](docs/meko-traces.md).
 

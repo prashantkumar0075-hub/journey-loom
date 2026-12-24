@@ -1,4 +1,4 @@
-"""Journey Loom campaign team on Meko: two campaign cycles, five agents, three datapacks.
+"""Journey Loom campaign team on Meko: two campaign cycles, six agents, three datapacks.
 
 Cycle 1 (week one): research loads the brand kit and the customer snapshot, segmentation
 and channel agents plan the pilot, the copy agent writes A/B drafts from the brand kit,
