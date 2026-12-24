@@ -52,21 +52,21 @@ def state(reply):
     return any(w in flat for w in READY)
 
 
-def wait_indexed(agent, dp, key, timeout=300):
+def wait_indexed(agent, dp, key, conv, timeout=300):
     start = time.time()
     while time.time() - start < timeout:
-        st = agent('knowledgebase_document_status', dp, document_key=key, conversation_id='')
+        st = agent('knowledgebase_document_status', dp, document_key=key, conversation_id=conv)
         if state(st):
             return st
         time.sleep(3)
     raise TimeoutError(f'{key} not indexed after {timeout}s')
 
 
-def upload(agent, dp, path):
-    res = agent('knowledgebase_upload_file', dp, path=str(path), conversation_id='')
+def upload(agent, dp, path, conv):
+    res = agent('knowledgebase_upload_file', dp, path=str(path), conversation_id=conv)
     key = res.get('document_key') or res.get('key') or res.get('document_id')
     if key and not res.get('already_uploaded') and not state(res):
-        res = wait_indexed(agent, dp, key)
+        res = wait_indexed(agent, dp, key, conv)
     return res
 
 
@@ -104,7 +104,9 @@ def run(url, token, out_dir):
     # Datapacks: customer data and brand assets kept apart; learnings shared by the team.
     names = {'brand': f'Deccan Trail brand kit {RUN}', 'customers': f'Deccan Trail customers {RUN}',
              'learnings': f'Deccan Trail campaign learnings {RUN}'}
-    dp = {k: meko.call('datapack_create', agent_id='research_agent', name=v, conversation_id='')['datapack_id']
+    setup = meko.call('conversation_create', agent_id='research_agent', session_id=f'{RUN}-setup',
+                      title='Journey Loom setup', metadata=json.dumps({'pilot': PILOT, 'run': RUN}))['id']
+    dp = {k: meko.call('datapack_create', agent_id='research_agent', name=v, conversation_id=setup)['datapack_id']
           for k, v in names.items()}
     receipt['datapacks'] = {k: {'id': dp[k], 'name': names[k]} for k in dp}
 
@@ -119,7 +121,7 @@ def run(url, token, out_dir):
 
     # Governance check: the copy agent must not reach customer data.
     try:
-        copywriter('context_search', dp['customers'], query='Nikhil Ghosh consent', conversation_id='')
+        copywriter('context_search', dp['customers'], query='Nikhil Ghosh consent', conversation_id=setup)
         raise AssertionError('copy agent reached the customer datapack')
     except PermissionError as e:
         receipt['governance_refusal'] = str(e)
@@ -135,8 +137,9 @@ def run(url, token, out_dir):
     # ---------- Cycle 1 ----------
     c1 = receipt['cycles']['1'] = {}
     t = Turn(research, dp['brand'], 'cycle-1-research')
-    upload(research, dp['brand'], (work / 'brand-kit.md').resolve())
-    upload(research, dp['customers'], (work / 'customers-week1.csv').resolve())
+    upload(research, dp['brand'], (work / 'brand-kit.md').resolve(), t.id)
+    t_c = Turn(research, dp['customers'], 'cycle-1-load-customers')
+    upload(research, dp['customers'], (work / 'customers-week1.csv').resolve(), t_c.id)
     t.say('Load the brand kit and the week-one customer snapshot.',
           'Brand kit in the brand datapack; 360 synthetic shoppers in the customer datapack.',
           'Customer data and brand assets go to separate datapacks so each agent connects only to what it needs.',
@@ -214,7 +217,7 @@ def run(url, token, out_dir):
     # ---------- Cycle 2 ----------
     c2 = receipt['cycles']['2'] = {}
     t = Turn(research, dp['customers'], 'cycle-2-research')
-    upload(research, dp['customers'], (work / 'customers-week2.csv').resolve())
+    upload(research, dp['customers'], (work / 'customers-week2.csv').resolve(), t.id)
     research('memory_add', dp['customers'], conversation_id=t.id,
              text='DT-1002 Nikhil Ghosh withdrew email and push consent after week one. Hold every message.',
              metadata=json.dumps({'pilot': PILOT, 'cycle': 2, 'ContactKey': 'DT-1002'}))
@@ -282,11 +285,11 @@ def run(url, token, out_dir):
 
     receipt['datapack_counts'] = {}
     for k in dp:
-        d = meko.call('datapack_describe', agent_id='research_agent', datapack_id=dp[k], conversation_id='')
+        d = meko.call('datapack_describe', agent_id='research_agent', datapack_id=dp[k], conversation_id=setup)
         receipt['datapack_counts'][k] = {f: d.get(f) for f in ('memory_count', 'learnings_count', 'collective_memory_count',
                                                                 'knowledge_chunk_count', 'conversation_count')}
     try:
-        receipt['metrics'] = meko.call('datapack_metrics', agent_id='research_agent', datapack_id=dp['learnings'], conversation_id='')
+        receipt['metrics'] = meko.call('datapack_metrics', agent_id='research_agent', datapack_id=dp['learnings'], conversation_id=setup)
     except Exception as e:  # local-only tool; keep the run if a build lacks it
         receipt['metrics'] = {'unavailable': str(e)[:120]}
     receipt['calls'] = Counter(c['tool'] for c in meko.log)
