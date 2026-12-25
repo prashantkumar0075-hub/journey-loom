@@ -1,6 +1,8 @@
 # Journey Loom | When the agent should keep testing
 
-[Watch the 36-second walkthrough](https://github.com/prashantkumar0075-hub/journey-loom/raw/refs/heads/main/walkthrough.mp4) · Download index.html and open it offline to inspect all 360 journeys.
+[Watch the 2:37 captioned walkthrough](https://prashantkumar0075-hub.github.io/journey-loom/walkthrough.mp4) · [Open the interactive demo](https://prashantkumar0075-hub.github.io/journey-loom/) · Download index.html and open it offline to inspect all 360 journeys.
+
+The public interactive app replays the earlier WorkbenchLM integration. The walkthrough combines this exact released UI with authentic, separately recorded six-role scripted Meko CI evidence from the two-cycle run documented below. It is not a live six-model-call demonstration. All shoppers and outcomes are synthetic. No actual sends, conversion lift or token-savings claims.
 
 The first analyst picked three winners. Only one passed the evidence rule. What if an AI team shares the wrong lesson? Journey Loom separates a draft from a decision allowed to change a customer's journey.
 
